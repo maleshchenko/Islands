@@ -1,27 +1,45 @@
 def count_islands(grid, m, n):
     islands = 0
+    total = m * n
 
-    for start in range(m * n):
+    # A flat bytearray keeps row/column indexing cheap and lets each land
+    # cell be changed to 0 as soon as it is visited.
+    for start in range(total):
         if not grid[start]:
             continue
 
         islands += 1
         grid[start] = 0
         stack = [start]
+        append = stack.append
+        pop = stack.pop
 
         while stack:
-            i = stack.pop()
+            i = pop()
             r, c = divmod(i, n)
 
-            for j, inside in (
-                (i - n, r > 0),      # up
-                (i + n, r < m - 1),  # down
-                (i - 1, c > 0),      # left
-                (i + 1, c < n - 1),  # right
-            ):
-                if inside and grid[j]:
+            # Direct checks avoid allocating a neighbor tuple for every
+            # visited cell. Marking on append prevents duplicate stack entries.
+            if r > 0:
+                j = i - n
+                if grid[j]:
                     grid[j] = 0
-                    stack.append(j)
+                    append(j)
+            if r < m - 1:
+                j = i + n
+                if grid[j]:
+                    grid[j] = 0
+                    append(j)
+            if c > 0:
+                j = i - 1
+                if grid[j]:
+                    grid[j] = 0
+                    append(j)
+            if c < n - 1:
+                j = i + 1
+                if grid[j]:
+                    grid[j] = 0
+                    append(j)
 
     return islands
 
