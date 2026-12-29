@@ -1,4 +1,5 @@
 def count_islands(grid, m, n):
+    """Count connected groups of 1s in an m-by-n flat grid."""
     islands = 0
     total = m * n
 
@@ -45,6 +46,7 @@ def count_islands(grid, m, n):
 
 
 def read_size():
+    """Read and validate positive row and column counts."""
     print("Enter M (rows) and N (columns), for example: 3 3")
     while True:
         parts = input().split()
@@ -54,6 +56,7 @@ def read_size():
 
 
 def read_grid(m, n):
+    """Read a validated m-by-n grid into a flat bytearray."""
     print(f"Enter {m} rows of {n} values (0 or 1), separated by spaces:")
     grid = bytearray()
 
@@ -63,12 +66,14 @@ def read_grid(m, n):
             if len(row) == n and all(value in ("0", "1") for value in row):
                 break
             print(f"Row {row_number} needs exactly {n} values (0 or 1). Try again:")
+        # bool is stored as 0 or 1 in bytearray, keeping the grid compact.
         grid.extend(value == "1" for value in row)
 
     return grid
 
 
 def main():
+    """Read the grid and print the number of connected island groups."""
     m, n = read_size()
     grid = read_grid(m, n)
     print("Number of islands:", count_islands(grid, m, n))
